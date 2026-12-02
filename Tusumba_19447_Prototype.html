@@ -1,0 +1,643 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tusumba · Sprint 2 · #19447</title><style>
+:root{font:15px/1.5 Inter,system-ui,-apple-system,'Segoe UI',sans-serif;color:#20243a;background:#edf0f8;--primary:#4757be;--mint:#9af0dd;--sub:#68718b;--line:#dee2ef}*{box-sizing:border-box}body{margin:0}button,input,textarea,select{font:inherit}button{cursor:pointer}button:disabled{opacity:.45;cursor:not-allowed}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #18796f;outline-offset:3px}.toolbar{background:white;border-bottom:1px solid var(--line);padding:16px 24px;position:sticky;top:0;z-index:5}.tools{max-width:1450px;margin:auto;display:flex;align-items:end;gap:14px;flex-wrap:wrap}.tools label{font-size:11px;font-weight:700;color:var(--sub);display:grid;gap:4px}.tools select{min-height:36px;border:1px solid var(--line);border-radius:8px;background:#fff;padding:6px 10px}.project{margin-right:auto}.project b{display:block;color:var(--primary);font-size:18px}.project small{color:var(--sub)}.workspace{max-width:1450px;margin:22px auto;padding:0 20px;display:grid;grid-template-columns:235px minmax(0,1fr);gap:20px;align-items:start}.rail{background:#fff;border-radius:20px;padding:15px;border:1px solid var(--line);position:sticky;top:100px}.rail h3{margin:6px 10px 12px;font-size:12px;color:var(--sub);letter-spacing:.07em}.rail button{display:flex;width:100%;text-align:left;border:0;background:transparent;padding:11px 10px;border-radius:10px;color:#444b63;font-weight:600;gap:8px;font-size:13px;margin:3px 0}.rail button.active{background:#e1e6ff;color:#3546a9}.rail small{display:block;padding:12px 10px;color:var(--sub);font-size:11px}.stage{min-width:0}.app{background:#f8f9fd;border:1px solid var(--line);border-radius:22px;overflow:hidden;min-height:790px;box-shadow:0 12px 40px #27376910;margin:auto}.app.mobile{max-width:390px}.header{height:auto;min-height:72px;background:white;border-bottom:1px solid var(--line);display:flex;gap:14px;align-items:center;justify-content:space-between;padding:18px 26px;flex-wrap:wrap}.brand{display:flex;align-items:center;gap:10px;font-size:25px;font-weight:800;letter-spacing:-.8px;color:var(--primary)}.mark{display:inline-block;width:34px;height:34px;border-radius:11px;background:var(--primary);position:relative}.mark:before{content:'';position:absolute;top:7px;left:7px;width:17px;height:17px;border-radius:50%;background:var(--mint)}.mark:after{content:'';position:absolute;right:5px;bottom:5px;width:6px;height:6px;border-radius:50%;background:white}.header nav{display:flex;gap:18px;font-size:13px;color:var(--sub)}.content{padding:30px 32px 38px}.kicker{color:#18796f;font-size:11px;letter-spacing:.09em;font-weight:800;margin:0 0 8px}h1{font-size:32px;line-height:1.15;letter-spacing:-.8px;margin:0 0 9px}h2{font-size:19px;margin:0 0 20px}.description{color:var(--sub);margin:0 0 25px}.panels{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:18px;align-items:start}.panel{background:white;border:1px solid var(--line);border-radius:18px;padding:22px;min-width:0}.field{display:block;margin:0 0 17px;font-size:13px;font-weight:650}.field input,.field select,.field textarea{display:block;width:100%;min-height:46px;background:#fff;border:1px solid #c9cde0;border-radius:10px;padding:10px 12px;color:#20243a;margin-top:6px}.field textarea{min-height:86px;resize:vertical}.field input[readonly]{background:#f0f2f8;color:#68718b}.field input[aria-invalid=true]{border:2px solid #a32f2d}.field-error{font-size:12px;color:#a32f2d;display:block;font-weight:500;margin-top:5px}.note{background:#e8ecff;color:#3546a9;padding:14px;border-radius:12px;font-size:12px;line-height:1.6;margin:14px 0}.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}.btn{border:1px solid #c7cdef;background:#fff;color:var(--primary);border-radius:12px;padding:11px 16px;font-weight:650;font-size:13px;min-height:44px}.btn.primary{background:var(--primary);color:white;border-color:var(--primary)}.btn.danger{color:#a32f2d}.listrow{display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid var(--line);padding:13px 0}.listrow:last-of-type{border-bottom:0}.listrow strong{display:block;font-size:14px;overflow-wrap:anywhere}.listrow small{color:var(--sub);font-size:12px}.chip{font-size:11px;border-radius:20px;padding:5px 9px;background:#e1e6ff;color:#3546a9;white-space:normal;text-align:center;max-width:45%}.state{background:white;border:1px solid var(--line);border-radius:18px;padding:45px 24px;text-align:center;margin:15px 0}.state h2{margin-bottom:10px}.state p{color:var(--sub)}.state .symbol{font-size:34px;color:var(--primary);margin-bottom:12px}.state.error .symbol,.state.error h2{color:#a32f2d}.skeleton{height:17px;border-radius:10px;background:#e1e6ff;margin:15px auto;max-width:400px}.feedback{margin:0 0 18px;border-radius:12px;background:#dcf5e8;color:#17685e;padding:12px;display:none}.feedback.error{background:#fce2e0;color:#a32f2d}.feedback.show{display:block}.footer{color:var(--sub);text-align:center;font-size:12px;padding:20px}.mobile .panels{grid-template-columns:1fr}.mobile .content{padding:20px 16px}.mobile h1{font-size:25px}.mobile .panel{padding:16px}.mobile .header{padding:14px 16px}.mobile .header nav{font-size:11px;gap:8px}.mobile .actions .btn{flex:1}.mobile .listrow{flex-wrap:wrap}.mobile .chip{max-width:100%}.mobile .header .brand{font-size:21px}@media(max-width:850px){.workspace{grid-template-columns:1fr}.rail{position:static;display:flex;overflow:auto;gap:5px;align-items:center}.rail button{min-width:160px}.rail h3,.rail small{display:none}.toolbar{position:static}.panels{grid-template-columns:1fr}.content{padding:20px 16px}.header nav{gap:10px}.tools select{max-width:170px}.app{min-height:650px}}
+</style></head><body><header class="toolbar"><div class="tools"><div class="project"><b>TUSUMBA / #19447</b><small>Дизайн · интерактивный прототип · данные вымышлены</small></div><label>Устройство<select id="device"><option value="desktop">Desktop</option><option value="mobile">Mobile · 390</option></select></label><label>Состояние<select id="state"><option value="normal">Основное</option><option value="loading">Загрузка</option><option value="empty">Пустое / начальное</option><option value="error">Ошибка API</option><option value="forbidden">Нет прав</option><option value="validation">Ошибки полей</option><option value="success">Успех</option></select></label><label>Роль (демо)<select id="role"><option value="owner">Владелец</option><option value="admin">Администратор</option><option value="editor">Редактор</option><option value="scanner">Контролёр</option><option value="user">Пользователь</option><option value="guest">Гость</option></select></label><label>Админ секции<select id="clubAdmin"><option value="yes">Да</option><option value="no">Нет</option></select></label></div></header><div class="workspace"><aside class="rail" id="rail" aria-label="Экраны прототипа"></aside><div class="stage"><div id="app" class="app"></div><p class="footer">Демонстрация UX · без API и реальных платежей · #19447</p></div></div><script>
+const screens=[
+  {
+    "id": "create",
+    "title": "Новое мероприятие",
+    "desc": "Отправьте заявку на публикацию мероприятия.",
+    "access": "auth",
+    "panels": [
+      {
+        "title": "Основная информация",
+        "fields": [
+          {
+            "label": "Название",
+            "value": "Фестиваль настольных игр",
+            "kind": "text",
+            "required": true,
+            "max": 255
+          },
+          {
+            "label": "Описание",
+            "value": "Открытая встреча для любителей настольных игр.",
+            "kind": "textarea",
+            "required": true,
+            "max": 1000
+          },
+          {
+            "label": "Дата проведения",
+            "value": "2026-12-19",
+            "kind": "date",
+            "required": true
+          },
+          {
+            "label": "Место проведения",
+            "value": "НГУ, ул. Пирогова, 1",
+            "kind": "text",
+            "required": true,
+            "max": 500
+          }
+        ],
+        "rows": [],
+        "info": "",
+        "buttons": []
+      },
+      {
+        "title": "Условия участия",
+        "fields": [
+          {
+            "label": "Тип мероприятия",
+            "value": "Платное",
+            "kind": "select",
+            "options": [
+              "Бесплатное",
+              "Платное"
+            ]
+          },
+          {
+            "label": "Цена, ₽",
+            "value": "350",
+            "kind": "number",
+            "min": 0.01
+          },
+          {
+            "label": "От имени секции",
+            "value": "От себя",
+            "kind": "select",
+            "options": [
+              "От себя",
+              "Клуб настольных игр (администратор)"
+            ]
+          }
+        ],
+        "rows": [],
+        "info": "Заявка будет отправлена на модерацию. Объект появляется в каталоге после одобрения.",
+        "buttons": [
+          [
+            "Отправить заявку",
+            "submit"
+          ]
+        ]
+      }
+    ],
+    "empty": "Заполните данные нового мероприятия.",
+    "error": "Не удалось отправить заявку. Попробуйте позже.",
+    "forbid": "Войдите, чтобы подать заявку.",
+    "tag": "СПРИНТ 2"
+  },
+  {
+    "id": "edit",
+    "title": "Управление мероприятием",
+    "desc": "Фестиваль настольных игр · редактирование опубликованного мероприятия",
+    "access": "edit",
+    "panels": [
+      {
+        "title": "Основная информация",
+        "fields": [
+          {
+            "label": "Название",
+            "value": "Фестиваль настольных игр",
+            "kind": "text",
+            "required": true,
+            "max": 255
+          },
+          {
+            "label": "Описание",
+            "value": "Открытая встреча для любителей настольных игр.",
+            "kind": "textarea",
+            "required": true,
+            "max": 1000
+          },
+          {
+            "label": "Дата проведения",
+            "value": "2026-12-19",
+            "kind": "date",
+            "required": true
+          },
+          {
+            "label": "Место проведения",
+            "value": "НГУ, ул. Пирогова, 1",
+            "kind": "text",
+            "required": true,
+            "max": 500
+          },
+          {
+            "label": "Статус",
+            "value": "Подтверждено",
+            "kind": "select",
+            "options": [
+              "Не подтверждено",
+              "Подтверждено",
+              "Состоялось",
+              "Не состоялось"
+            ]
+          }
+        ],
+        "rows": [],
+        "info": "",
+        "buttons": [
+          [
+            "Сохранить изменения",
+            "submit"
+          ]
+        ]
+      },
+      {
+        "title": "Обложка и участие",
+        "fields": [
+          {
+            "label": "Фото",
+            "value": "Файл не выбран",
+            "kind": "file"
+          },
+          {
+            "label": "Тип мероприятия",
+            "value": "Платное",
+            "kind": "select",
+            "options": [
+              "Бесплатное",
+              "Платное"
+            ]
+          },
+          {
+            "label": "Цена, ₽",
+            "value": "350",
+            "kind": "number",
+            "min": 0.01
+          }
+        ],
+        "rows": [],
+        "info": "JPEG, PNG, WEBP до 5 МБ. Фото сохраняется отдельным запросом. Прошедшее мероприятие нельзя редактировать.",
+        "buttons": [
+          [
+            "Загрузить фото",
+            "upload-photo"
+          ],
+          [
+            "Удалить фото",
+            "remove-photo"
+          ],
+          [
+            "Команда",
+            "team"
+          ],
+          [
+            "Билеты",
+            "tickets"
+          ]
+        ]
+      }
+    ],
+    "empty": "Мероприятие не найдено или недоступно.",
+    "error": "Не удалось сохранить изменения. Попробуйте позже.",
+    "forbid": "У вас нет прав на редактирование мероприятия или оно уже прошло.",
+    "tag": "СПРИНТ 2"
+  },
+  {
+    "id": "team",
+    "title": "Команда мероприятия",
+    "desc": "Участники, их роли и ожидающие приглашения.",
+    "access": "owner",
+    "panels": [
+      {
+        "title": "Участники команды",
+        "fields": [],
+        "rows": [
+          [
+            "Алексей · владелец",
+            "owner · последний владелец",
+            "Не удаляется"
+          ],
+          [
+            "Мария · администратор",
+            "admin",
+            "Изменить роль"
+          ],
+          [
+            "Даниил · редактор",
+            "editor",
+            "Изменить роль"
+          ],
+          [
+            "Ирина · контролёр",
+            "scanner",
+            "Изменить роль"
+          ]
+        ],
+        "info": "",
+        "buttons": [
+          [
+            "Пригласить участника",
+            "invite"
+          ]
+        ]
+      },
+      {
+        "title": "Ожидают ответа",
+        "fields": [],
+        "rows": [
+          [
+            "artem@example.org",
+            "Роль: редактор",
+            "Ожидает"
+          ]
+        ],
+        "info": "Только владелец управляет командой. Последнего владельца нельзя удалить или понизить. Передача роли owner требует подтверждения.",
+        "buttons": []
+      }
+    ],
+    "empty": "В команде пока нет других участников. Пригласите первого.",
+    "error": "Не удалось загрузить команду. Попробуйте позже.",
+    "forbid": "Только владелец мероприятия может управлять командой.",
+    "tag": "СПРИНТ 2"
+  },
+  {
+    "id": "invite",
+    "title": "Приглашение в команду",
+    "desc": "Выберите способ приглашения и назначьте роль.",
+    "access": "owner",
+    "panels": [
+      {
+        "title": "Кого пригласить",
+        "fields": [
+          {
+            "label": "Способ",
+            "value": "По email",
+            "kind": "select",
+            "options": [
+              "По email",
+              "По нику"
+            ]
+          },
+          {
+            "label": "Email или ник",
+            "value": "artem@example.org",
+            "kind": "text",
+            "required": true,
+            "max": 254
+          },
+          {
+            "label": "Роль",
+            "value": "Редактор",
+            "kind": "select",
+            "options": [
+              "Владелец",
+              "Администратор",
+              "Редактор",
+              "Контролёр"
+            ]
+          }
+        ],
+        "rows": [],
+        "info": "По нику необходимо выбрать найденного пользователя Identity. По email отправляется приглашение на указанный адрес.",
+        "buttons": [
+          [
+            "Отправить приглашение",
+            "submit"
+          ],
+          [
+            "Назад к команде",
+            "team"
+          ]
+        ]
+      },
+      {
+        "title": "Права ролей",
+        "fields": [],
+        "rows": [
+          [
+            "Владелец",
+            "Управление командой и все права",
+            "owner"
+          ],
+          [
+            "Администратор",
+            "Редактирование, билеты, участники",
+            "admin"
+          ],
+          [
+            "Редактор",
+            "Редактирование мероприятия",
+            "editor"
+          ],
+          [
+            "Контролёр",
+            "Проверка на входе",
+            "scanner"
+          ]
+        ],
+        "info": "",
+        "buttons": []
+      }
+    ],
+    "empty": "Укажите email или найдите пользователя по нику.",
+    "error": "Приглашение уже отправлено или пользователь уже в команде.",
+    "forbid": "Только владелец может приглашать участников.",
+    "tag": "СПРИНТ 2"
+  },
+  {
+    "id": "incoming",
+    "title": "Мои приглашения",
+    "desc": "Ответьте на приглашение в команду мероприятия.",
+    "access": "auth",
+    "panels": [
+      {
+        "title": "Ожидают вашего ответа",
+        "fields": [],
+        "rows": [
+          [
+            "Фестиваль настольных игр",
+            "Роль: редактор · приглашение в команду",
+            "Ожидает ответа"
+          ]
+        ],
+        "info": "",
+        "buttons": [
+          [
+            "Принять",
+            "accept"
+          ],
+          [
+            "Отклонить",
+            "decline"
+          ]
+        ]
+      },
+      {
+        "title": "Что произойдёт дальше",
+        "fields": [],
+        "rows": [],
+        "info": "После принятия вы становитесь участником команды с назначенной ролью. При отказе доступ не предоставляется.",
+        "buttons": []
+      }
+    ],
+    "empty": "Нет новых приглашений.",
+    "error": "Не удалось получить приглашения или оно уже обработано.",
+    "forbid": "Войдите, чтобы просмотреть приглашения.",
+    "tag": "СПРИНТ 2"
+  },
+  {
+    "id": "club",
+    "title": "Редактирование секции",
+    "desc": "Клуб настольных игр · актуальная версия страницы",
+    "access": "club",
+    "panels": [
+      {
+        "title": "Данные секции",
+        "fields": [
+          {
+            "label": "Название (не редактируется)",
+            "value": "Клуб настольных игр",
+            "kind": "readonly"
+          },
+          {
+            "label": "Описание",
+            "value": "Встречаемся каждую пятницу, играем и знакомимся.",
+            "kind": "textarea",
+            "required": true,
+            "max": 1000
+          },
+          {
+            "label": "Место встреч",
+            "value": "НГУ, аудитория 3107",
+            "kind": "text",
+            "max": 500
+          },
+          {
+            "label": "Расписание",
+            "value": "Пятница, 18:00–21:00",
+            "kind": "textarea",
+            "max": 1000
+          },
+          {
+            "label": "Telegram",
+            "value": "@nsu_boardgames",
+            "kind": "text"
+          },
+          {
+            "label": "Email",
+            "value": "boardgames@example.org",
+            "kind": "text"
+          }
+        ],
+        "rows": [],
+        "info": "",
+        "buttons": [
+          [
+            "Сохранить страницу",
+            "submit"
+          ]
+        ]
+      },
+      {
+        "title": "Фото секции",
+        "fields": [
+          {
+            "label": "Фото",
+            "value": "Файл не выбран",
+            "kind": "file"
+          }
+        ],
+        "rows": [],
+        "info": "JPEG, PNG, WEBP до 5 МБ. После удаления используется стандартная обложка. Изменения создают новую версию страницы.",
+        "buttons": [
+          [
+            "Загрузить фото",
+            "upload-photo"
+          ],
+          [
+            "Удалить фото",
+            "remove-photo"
+          ]
+        ]
+      }
+    ],
+    "empty": "Страница секции недоступна.",
+    "error": "Не удалось сохранить страницу секции. Попробуйте позже.",
+    "forbid": "Редактировать страницу может только администратор секции.",
+    "tag": "СПРИНТ 2"
+  },
+  {
+    "id": "tickets",
+    "title": "Настройка продажи билетов",
+    "desc": "Фестиваль настольных игр · параметры платного мероприятия",
+    "access": "sales",
+    "panels": [
+      {
+        "title": "Условия продажи",
+        "fields": [
+          {
+            "label": "Цена билета, ₽",
+            "value": "350",
+            "kind": "number",
+            "min": 0,
+            "required": true
+          },
+          {
+            "label": "Всего билетов",
+            "value": "120",
+            "kind": "number",
+            "min": 1,
+            "required": true
+          },
+          {
+            "label": "Продажа",
+            "value": "Открыта",
+            "kind": "select",
+            "options": [
+              "Открыта",
+              "Закрыта"
+            ]
+          }
+        ],
+        "rows": [],
+        "info": "Нельзя уменьшить количество ниже проданных и зарезервированных. Настройка доступна только для платного мероприятия.",
+        "buttons": [
+          [
+            "Сохранить настройки",
+            "submit"
+          ]
+        ]
+      },
+      {
+        "title": "Состояние продажи",
+        "fields": [],
+        "rows": [
+          [
+            "Всего",
+            "120",
+            "Билетов"
+          ],
+          [
+            "Доступно",
+            "84",
+            "Билетов"
+          ],
+          [
+            "Продано / в резерве",
+            "36",
+            "Вычислено"
+          ]
+        ],
+        "info": "Остаток приходит из API. «Продано / в резерве» — разница между quantity и available, не отдельная статистика.",
+        "buttons": []
+      }
+    ],
+    "empty": "Продажа ещё не настроена. Укажите цену, количество и состояние продажи.",
+    "error": "Не удалось сохранить настройки билетов. Попробуйте позже.",
+    "forbid": "У вас нет прав на настройку билетов.",
+    "tag": "СПРИНТ 3 · ЧЕРНОВИК"
+  },
+  {
+    "id": "purchase",
+    "title": "Покупка билетов",
+    "desc": "Фестиваль настольных игр · 19 декабря · НГУ",
+    "access": "auth",
+    "panels": [
+      {
+        "title": "Ваш заказ",
+        "fields": [
+          {
+            "label": "Количество билетов",
+            "value": "2",
+            "kind": "number",
+            "min": 1,
+            "max": 10,
+            "required": true
+          }
+        ],
+        "rows": [
+          [
+            "Цена за билет",
+            "350 ₽",
+            "Доступно: 84"
+          ],
+          [
+            "Итого",
+            "700 ₽",
+            ""
+          ]
+        ],
+        "info": "Можно купить от 1 до 10 билетов. Резерв действует 15 минут. Оплата проходит на сайте платёжного провайдера.",
+        "buttons": [
+          [
+            "Перейти к оплате",
+            "submit"
+          ]
+        ]
+      },
+      {
+        "title": "Условия покупки",
+        "fields": [],
+        "rows": [],
+        "info": "Билеты выдаются только после подтверждения оплаты сервером. В прототипе нет ввода банковских данных или реальных платежей.",
+        "buttons": []
+      }
+    ],
+    "empty": "Продажа закрыта или билеты закончились.",
+    "error": "Недостаточно доступных билетов. Обновите остаток.",
+    "forbid": "Войдите, чтобы купить билет.",
+    "tag": "СПРИНТ 3 · ЧЕРНОВИК"
+  },
+  {
+    "id": "payment",
+    "title": "Статус покупки",
+    "desc": "Проверка статуса после возвращения с сайта оплаты.",
+    "access": "auth",
+    "panels": [
+      {
+        "title": "Ожидаем подтверждения",
+        "fields": [],
+        "rows": [
+          [
+            "Фестиваль настольных игр",
+            "2 билета · 700 ₽",
+            "pending"
+          ],
+          [
+            "Резерв",
+            "До истечения 15 минут",
+            "Ожидаем оплату"
+          ]
+        ],
+        "info": "Клиент опрашивает GET /v1/purchases/{id}. Не выдавайте билет до статуса paid.",
+        "buttons": [
+          [
+            "Проверить статус",
+            "paid"
+          ],
+          [
+            "Вернуться к покупке",
+            "purchase"
+          ]
+        ]
+      },
+      {
+        "title": "После оплаты",
+        "fields": [],
+        "rows": [],
+        "info": "При paid доступны выданные билеты и код для QR. При failed и expired резерв освобождается, билет не создан.",
+        "buttons": []
+      }
+    ],
+    "empty": "Покупка отменена. Билет не создан.",
+    "error": "Оплата не прошла. Попробуйте ещё раз.",
+    "forbid": "Войдите, чтобы проверить статус покупки.",
+    "tag": "СПРИНТ 3 · ЧЕРНОВИК"
+  }
+];let active='edit',feedback='',bad=false,paid=false,teamRows=structuredClone(screens.find(s=>s.id==='team').panels[0].rows),invited=false,incomingDone=false,purchaseQty=2;
+const $=id=>document.getElementById(id);const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function allow(s){const r=$('role').value;return {auth:r!=='guest',edit:['owner','admin','editor'].includes(r),owner:r==='owner',sales:['owner','admin'].includes(r),club:r!=='guest'&&$('clubAdmin').value==='yes'}[s.access]}
+function go(id){active=id;$('state').value='normal';feedback='';bad=false;render();}
+function fieldHtml(f,i,empty,validation){const id='field-'+i;let val=empty&&f.kind!=='readonly'&&f.kind!=='select'?'':f.value;let attr=`id="${id}" data-label="${esc(f.label)}" data-kind="${f.kind}" ${f.required?'required':''} ${f.max&&f.kind!=='number'?`maxlength="${f.max}"`:''} ${f.min!==undefined?`min="${f.min}"`:''} ${f.kind==='number'&&f.max!==undefined?`max="${f.max}"`:''}`;let el=f.kind==='textarea'?`<textarea ${attr}>${esc(val)}</textarea>`:f.kind==='select'?`<select ${attr}>${f.options.map(x=>`<option ${x===val?'selected':''}>${esc(x)}</option>`).join('')}</select>`:f.kind==='file'?`<input ${attr} type="file" accept="image/jpeg,image/png,image/webp">`:`<input ${attr} type="${['number','date'].includes(f.kind)?f.kind:'text'}" ${f.kind==='number'?'step="any"':''} ${f.kind==='readonly'?'readonly':''} value="${esc(validation&&f.required?'':val)}">`;return `<label class="field" for="${id}">${esc(f.label)}${f.required?' *':''}${el}<span class="field-error"></span></label>`}
+function panelHtml(p,idx,empty,validation){let rows=p.rows;if(active==='team'&&idx===0)rows=teamRows;if(active==='team'&&invited&&idx===1)rows=[...rows,['Новое приглашение','Роль: участник','Ожидает']];if(active==='incoming'&&incomingDone)rows=[];if(active==='payment'&&paid&&idx===0)rows=[['Фестиваль настольных игр',`${purchaseQty} шт. · ${purchaseQty*350} ₽`,'paid'],['Билеты выданы','Коды доступны в «Мои билеты»','Оплачено']];if(active==='payment'&&!paid&&idx===0)rows=[['Фестиваль настольных игр',`${purchaseQty} шт. · ${purchaseQty*350} ₽`,'pending'],...rows.slice(1)];if(empty&&active==='team'&&idx===0)rows=rows.slice(0,1);if(empty&&idx===1)rows=[];return `<section class="panel"><h2>${esc(active==='payment'&&paid&&idx===0?'Покупка оплачена':p.title)}</h2>${p.fields.map((f,i)=>fieldHtml(f,idx*20+i,empty,validation)).join('')}${rows.map((r,i)=>`<div class="listrow"><div><strong>${esc(r[0])}</strong><small>${esc(r[1])}</small></div>${active==='team'&&idx===0&&i>0?`<button type="button" class="btn" data-action="role-change" data-index="${i}">Роль / удалить</button>`:`<span class="chip">${esc(r[2])}</span>`}</div>`).join('')}${p.info?`<div class="note">${esc(p.info)}</div>`:''}<div class="actions">${p.buttons.filter(b=>!(active==='incoming'&&incomingDone)&&!(active==='payment'&&paid&&b[1]==='paid')).map(([label,action],i)=>`<button type="button" class="btn ${i===0?'primary':''}" data-action="${esc(action)}">${esc(label)}</button>`).join('')}</div></section>`}
+function stateHtml(s,st){if(st==='loading')return '<section class="state" role="status"><div class="skeleton"></div><div class="skeleton" style="width:75%"></div><div class="skeleton" style="width:45%"></div><p>Загружаем данные…</p></section>';let [symbol,title,desc,action]=st==='forbidden'?['⊘','Доступ ограничен',s.forbid,'normal']:st==='error'?['!','Не удалось выполнить действие',s.error,'normal']:st==='success'?['✓','Готово','Действие успешно выполнено в демонстрации.','normal']:['○','Нет данных',s.empty,'normal'];return `<section class="state ${st==='error'?'error':''}" role="${st==='error'?'alert':'status'}"><div class="symbol">${symbol}</div><h2>${title}</h2><p>${esc(desc)}</p><button class="btn primary" data-action="${action}">${st==='error'?'Повторить':'Вернуться к экрану'}</button></section>`}
+function render(){const s=screens.find(x=>x.id===active);let st=$('state').value;if(!allow(s))st='forbidden';$('rail').innerHTML='<h3>ЭКРАНЫ СПРИНТА</h3>'+screens.map((x,i)=>`<button class="${x.id===active?'active':''}" data-go="${x.id}">${String(i+1).padStart(2,'0')} · ${esc(x.title)}</button>`).join('')+'<small>Права и данные — из контрактов Events, Moderation и Ticketing. Билеты — черновой UX.</small>';$('app').className='app '+$('device').value;const formEmpty=st==='empty'&&['create','invite','tickets','team'].includes(active);const content=['normal','validation'].includes(st)||formEmpty?`<div class="feedback ${feedback?'show':''} ${bad?'error':''}" role="status">${esc(feedback|| (formEmpty?s.empty:''))}</div>${formEmpty?`<div class="note">${esc(s.empty)}</div>`:''}<div class="panels">${s.panels.map((p,i)=>panelHtml(p,i,formEmpty,st==='validation')).join('')}</div>`:stateHtml(s,st);$('app').innerHTML=`<div class="header"><div class="brand"><i class="mark"></i>tusumba</div><nav><span>Мероприятия</span><span>Секции</span><span>Кабинет</span></nav></div><main class="content"><p class="kicker">${esc(s.tag)} / #19447</p><h1>${esc(s.title)}</h1><p class="description">${esc(s.desc)}</p>${content}</main>`;if(st==='validation'){if(s.panels.every(p=>!p.fields.length))message(s.error,true);else validate(false);}if(active==='purchase')updateTotal();}
+function message(t,error=false){feedback=t;bad=error;const el=document.querySelector('.feedback');if(el){el.textContent=t;el.className='feedback show '+(error?'error':'');}else render()}
+function val(label){return [...document.querySelectorAll('[data-label]')].find(x=>x.dataset.label===label)}
+function validate(focus=true){let ok=true,first;const fields=[...document.querySelectorAll('[data-label]')];for(const el of fields){let err='';const v=el.value.trim(),n=Number(v);if(el.required&&!v)err='Заполните обязательное поле.';if(el.dataset.kind==='number'&&v&&(!Number.isFinite(n)||el.min!==''&&n<Number(el.min)||el.max!==''&&n>Number(el.max)))err='Недопустимое значение.';if(el.dataset.label==='Всего билетов'&&v&&(!Number.isInteger(n)||($('state').value!=='empty'&&n<36)))err='Нельзя уменьшить количество ниже проданных и зарезервированных.';if(el.dataset.label==='Количество билетов'&&v&&!Number.isInteger(n))err='Введите целое число от 1 до 10.';if(el.dataset.label==='Дата проведения'&&v&&v<new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Novosibirsk'}).format(new Date()))err='Дата не может быть в прошлом.';if(el.dataset.label==='Email или ник'&&v&&val('Способ')?.value==='По email'&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v))err='Некорректный email.';if(el.dataset.kind==='file'&&el.files?.[0]&&(!['image/jpeg','image/png','image/webp'].includes(el.files[0].type)||el.files[0].size>5*1024*1024))err='JPEG, PNG или WEBP до 5 МБ.';if(el.dataset.label==='Цена, ₽'&&val('Тип мероприятия')?.value==='Бесплатное')err='';if(el.dataset.label==='Цена, ₽'&&val('Тип мероприятия')?.value==='Платное'&&(!v||n<=0))err='Укажите положительную цену.';el.setAttribute('aria-invalid',String(!!err));el.closest('.field').querySelector('.field-error').textContent=err;if(err){ok=false;first??=el;}}if(!ok&&focus)first?.focus();return ok}
+function updateTotal(){const el=val('Количество билетов');const rows=document.querySelectorAll('.listrow');if(el&&rows[1]){const n=Number(el.value);rows[1].querySelector('small').textContent=Number.isInteger(n)&&n>=1&&n<=10?`${n*350} ₽`:'—';}}
+function action(a,index){if(screens.some(s=>s.id===a)){go(a);return}if(a==='normal'){$('state').value='normal';render();return}if(a==='submit'){if(!validate()){message('Проверьте введённые данные.',true);return}if(active==='purchase'){purchaseQty=Number(val('Количество билетов').value);paid=false;go('payment');message('Демо: создан резерв. Реального платежа нет.');return}if(active==='invite'){if(val('Способ').value==='По нику'&&!document.querySelector('#selected-user')){message('Выберите найденного пользователя (демонстрация).',true);const btn=document.createElement('button');btn.id='selected-user';btn.type='button';btn.className='btn';btn.textContent='Выбрать пользователя: '+val('Email или ник').value;btn.onclick=()=>{btn.textContent='Пользователь выбран';btn.disabled=true;};val('Email или ник').closest('.field').append(btn);return}if(val('Способ').value==='По нику'&&!$('selected-user').disabled){message('Сначала подтвердите выбор пользователя.',true);return}invited=true;go('team');message('Приглашение отправлено (демо).');return}message(active==='create'?'Заявка отправлена на проверку (демо).':'Изменения сохранены (демо).');return}if(a==='paid'){paid=true;render();message('Демо: сервер подтвердил оплату.');return}if(a==='accept'||a==='decline'){incomingDone=true;$('state').value='empty';render();return}if(a==='upload-photo'){const f=val('Фото');if(!f?.files?.length){message('Выберите файл изображения.',true);return}const file=f.files[0];if(!['image/jpeg','image/png','image/webp'].includes(file.type)||file.size>5*1024*1024){message('JPEG, PNG или WEBP до 5 МБ.',true);return}message('Фото загружено (демо): '+file.name);return}if(a==='remove-photo'){if(confirm('Удалить фото и вернуть стандартную обложку?'))message('Фото удалено (демо).');return}if(a==='role-change'){const choice=prompt('Новая роль: owner / admin / editor / scanner. Для удаления введите remove.','editor');if(choice==='remove'){if(confirm('Удалить участника?')){teamRows.splice(Number(index),1);render();message('Участник удалён (демо).')}}else if(['owner','admin','editor','scanner'].includes(choice)){if(choice==='owner'&&!confirm('Назначить владельца?'))return;const row=teamRows[Number(index)];if(row){const labels={owner:'владелец',admin:'администратор',editor:'редактор',scanner:'контролёр'};row[0]=row[0].split(' · ')[0]+' · '+labels[choice];row[1]=choice;render();}message('Роль изменена (демо).')}else if(choice!==null)message('Неизвестная роль.',true)}}
+$('rail').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)go(b.dataset.go)});$('app').addEventListener('click',e=>{const b=e.target.closest('[data-action]');if(b)action(b.dataset.action,b.dataset.index)});$('app').addEventListener('input',e=>{if(e.target.dataset.label==='Количество билетов')updateTotal();if(e.target.dataset.label==='Email или ник'||e.target.dataset.label==='Способ')$('selected-user')?.remove();});for(const id of ['device','state','role','clubAdmin'])$(id).addEventListener('change',()=>{feedback='';render()});render();
+</script></body></html>
